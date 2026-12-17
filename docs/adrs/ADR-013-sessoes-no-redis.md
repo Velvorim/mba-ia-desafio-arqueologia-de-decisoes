@@ -2,14 +2,14 @@
 
 - **Status:** Accepted
 - **Data:** 2021-08-10
-- **Decisores:** Rafael Lima, Thiago Fonseca, Juliana Prado
+- **Decisores:** Rafael Lima (decisão); Thiago Fonseca e Juliana Prado (implementação)
 - **Relações:**
   - depends on [ADR-007](ADR-007-fila-redis-com-worker-dedicado-para-lembretes.md)
   - relates to [ADR-012](ADR-012-anexos-no-s3-com-url-pre-assinada.md)
 
 ## Contexto
 
-Com a segunda instância no balanceador (2021-08-09), usuários do painel passaram a ser "deslogados do nada": a sessão era a padrão do Laravel, em arquivo (`storage/framework/sessions`), e trocar de instância perdia a sessão. O mesmo problema de estado local afetava os anexos ([ADR-012](ADR-012-anexos-no-s3-com-url-pre-assinada.md)).
+Com a segunda instância no balanceador (2021-08-09), houve reclamação de "gente sendo deslogada do nada": a sessão era a padrão do Laravel, em arquivo (`storage/framework/sessions`), e trocar de instância perdia a sessão. O mesmo problema de estado local afetava os anexos ([ADR-012](ADR-012-anexos-no-s3-com-url-pre-assinada.md)).
 
 ## Opções consideradas
 

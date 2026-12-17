@@ -20,7 +20,7 @@ Desde 2020 as clínicas pediam WhatsApp ([ADR-008](ADR-008-lembretes-por-sms-via
 
 A partir de 2023-09-12, o WhatsApp é o canal principal em todas as clínicas e o SMS fica de fallback. O WhatsApp só vai para paciente com `aceita_whatsapp` marcado; sem aceite, ou se a mensagem falhar, sai SMS. Implementação: mais uma implementação de `CanalLembrete` (`WhatsAppCloud`) e uma cadeia (`CanalComFallback`, montada por `FabricaDeCanais` a partir de `lembretes.canais = ['whatsapp', 'sms']`). O aceite fica no cadastro do paciente no painel.
 
-Isto altera a [ADR-008](ADR-008-lembretes-por-sms-via-twilio-com-interface-de-canal.md): o canal deixa de ser único e configurado por `.env`; o SMS via Twilio continua, mas como segundo canal da cadeia.
+Isto altera a [ADR-008](ADR-008-lembretes-por-sms-via-twilio-com-interface-de-canal.md): o canal deixa de ser único e escolhido por variável de ambiente (`LEMBRETES_CANAL`); o SMS via Twilio continua, mas como segundo canal da cadeia.
 
 ## Consequências
 
@@ -32,7 +32,7 @@ Isto altera a [ADR-008](ADR-008-lembretes-por-sms-via-twilio-com-interface-de-ca
 
 ### Negativas
 
-- Dois provedores externos no caminho do lembrete (Meta e Twilio), com credenciais e falhas distintas.
+- Dois provedores externos no caminho do lembrete (Meta e Twilio), cada um com suas credenciais (`WHATSAPP_TOKEN`, `TWILIO_SID`/`TWILIO_TOKEN` no `.env.example`).
 - Depende de template aprovado na Meta e do aceite (`aceita_whatsapp`) do paciente; o aceite no app ficou para uma versão seguinte.
 
 ## Evidências

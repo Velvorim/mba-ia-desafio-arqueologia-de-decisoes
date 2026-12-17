@@ -15,7 +15,7 @@ O `docs/ARQUITETURA.md` de 2019 previa, nos próximos passos, um "App do pacient
 ## Opções consideradas
 
 1. **REST com a versão na URL** (/api/v1/...), proposta de Beatriz.
-2. **REST com a versão no header**, levantada por Marcos ("não seria mais correto?").
+2. **REST com a versão no header**, levantada por Marcos, que perguntou se a versão no header não seria mais "correto".
 3. **GraphQL**, apenas como plano no documento de 2019. **Needs Input:** não há registro de que tenha sido avaliado em 2021 nem de por que o plano foi abandonado.
 
 ## Decisão

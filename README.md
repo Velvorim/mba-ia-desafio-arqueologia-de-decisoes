@@ -45,7 +45,7 @@ Nada fora de `docs/adrs/`, `docs/HLD.md`, `docs/c4/` e deste README foi alterado
 ## Como o trabalho foi organizado
 
 1. **Fork e clone completo.** Fork público e clone sem `--depth`; o histórico (161 commits de abril de 2019 a novembro de 2025, mais o export dos rastros e o enunciado em 2026) é material de trabalho.
-2. **Rastros primeiro.** `contexto/LEIA-ME.md` (avisa que o material é incompleto e "fala de memória"), depois `docs/ARQUITETURA.md`, o postmortem, as duas atas, o e-mail da DPO e os dois canais do Slack. Daqui saiu uma primeira lista de decisões com o porquê, quando existia.
+2. **Rastros primeiro.** `contexto/LEIA-ME.md` (avisa que o material é incompleto e "As pessoas falam de memória"), depois `docs/ARQUITETURA.md`, o postmortem, as duas atas, o e-mail da DPO e os dois canais do Slack. Daqui saiu uma primeira lista de decisões com o porquê, quando existia.
 3. **Histórico do git.** `git log --reverse --shortstat` inteiro, para achar decisões que os rastros não citam (Sentry, anexos em disco, Postgres) e para datar cada uma. Para cada candidato, `git show --stat` e o diff do commit que a implementa.
 4. **Código do HEAD.** Rotas, kernels, middleware, tenancy, lembretes, anexos, models, configs, Dockerfile, nginx e compose, para saber o que ainda vale e o que foi desfeito.
 5. **Triagem pelos 3 Es.** Cada candidato virou ADR ou entrou na lista de descartados com o critério que falhou. Saíram 16 ADRs e 11 descartes.

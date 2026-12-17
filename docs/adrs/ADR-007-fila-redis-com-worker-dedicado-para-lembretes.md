@@ -33,7 +33,6 @@ Opção 3: Redis + worker dedicado. O comando vira `lembretes:enfileirar`, que s
 
 - Mais dois componentes para operar: Redis e o contêiner `worker` (com supervisor na VPS; no HEAD, `queue:work` no compose).
 - Exige calibrar timeout do job, timeout do worker e `retry_after`; em 2024-03-11 o desalinhamento entre eles (job 120 s, worker 60 s) fez jobs voltarem à fila depois de o SMS já ter saído, ajustado em `83763e2`.
-- Em deploys com migration, falhas de jobs se acumulam enquanto o banco está em estado misto (postmortem de 2022-04-12).
 
 ## Evidências
 

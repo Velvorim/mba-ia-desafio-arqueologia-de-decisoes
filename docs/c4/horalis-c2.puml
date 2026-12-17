@@ -21,11 +21,11 @@ System_Boundary(horalis, "Horalis") {
 }
 
 Rel(equipe, nginx, "Usa o painel", "HTTPS")
-Rel(paciente, app, "Usa", "App móvel (iOS/Android)")
+Rel(paciente, app, "Usa", "App móvel (lojas de aplicativo)")
 Rel(app, nginx, "Chama a API /api/v1 com token Bearer", "HTTPS/JSON")
 Rel(nginx, web, "Repassa as requisições PHP", "FastCGI")
 Rel(web, db, "Lê e grava", "SQL (pdo_pgsql)")
-Rel(web, redis, "Sessão, cache e enfileiramento", "Protocolo Redis (TCP)")
+Rel(web, redis, "Sessão e cache", "Protocolo Redis (TCP)")
 Rel(web, s3, "Grava anexos e assina URLs temporárias", "HTTPS (API S3)")
 Rel(equipe, s3, "Baixa o anexo pela URL pré-assinada (10 min)", "HTTPS")
 Rel(scheduler, db, "Seleciona agendamentos das próximas 24 h", "SQL (pdo_pgsql)")

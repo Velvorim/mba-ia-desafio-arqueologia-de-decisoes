@@ -2,7 +2,7 @@
 
 - **Status:** Accepted
 - **Data:** 2021-08-10
-- **Decisores:** Rafael Lima, Thiago Fonseca, Juliana Prado
+- **Decisores:** Rafael Lima (decisão); Thiago Fonseca e Juliana Prado (implementação)
 - **Relações:**
   - supersedes [ADR-005](ADR-005-anexos-no-disco-local-do-servidor.md)
   - depends on [ADR-011](ADR-011-migracao-da-hospedagem-da-vps-para-a-aws.md)
@@ -20,7 +20,7 @@ Em 2021-08-09 subiu a segunda instância da aplicação atrás do balanceador. N
 
 ## Decisão
 
-"anexos vão pro S3. download por URL pré-assinada (`temporaryUrl`), expirando em poucos minutos. o arquivo nunca fica público." Bucket com bloqueio de acesso público e criptografia, e uma role da aplicação só com put/get nele. Os arquivos existentes foram copiados pelo comando `anexos:migrar-para-s3` (removido depois de executado, em `d7a7363`). No HEAD a URL vale 10 minutos (`ArmazenamentoAnexos::VALIDADE_MINUTOS`) e o caminho no bucket segue o formato tenants/{tenant_id}/agendamentos/{id}/{uuid}.{ext}.
+"anexos vão pro S3. download por URL pré-assinada (`temporaryUrl`), expirando em poucos minutos. o arquivo nunca fica público". Bucket com bloqueio de acesso público e criptografia, e uma role da aplicação só com put/get nele. Os arquivos existentes foram copiados pelo comando `anexos:migrar-para-s3` (removido depois de executado, em `d7a7363`). No HEAD a URL vale 10 minutos (`ArmazenamentoAnexos::VALIDADE_MINUTOS`) e os arquivos ficam no bucket sob um prefixo por clínica e por agendamento, com nome UUID.
 
 ## Consequências
 

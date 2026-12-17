@@ -20,7 +20,7 @@ Monólito Laravel 10 / PHP 8.2 ([ADR-001](adrs/ADR-001-monolito-laravel-com-blad
 ```
 Equipe (navegador) ──HTTPS──┐
 App do paciente ──HTTPS/JSON┴─> nginx ──FastCGI──> Aplicação (PHP-FPM) ──> PostgreSQL
-                                                        │  ├──> Redis (sessão, cache, fila)
+                                                        │  ├──> Redis (sessão, cache)
                                                         │  └──> S3 (anexos, URL pré-assinada)
 Agendador (schedule:work) ── lembretes:enfileirar ──> Redis (fila notificacoes)
 Worker (queue:work) <── Redis ──> WhatsApp Cloud API / Twilio SMS
@@ -29,7 +29,7 @@ Aplicação e worker ──> Sentry
 
 **Containers** (todos no `docker-compose.yml` de desenvolvimento): `nginx`, `app`, `worker`, `scheduler`, `postgres`, `redis`, `s3` (S3Mock em dev). Ver [C2](c4/horalis-c2.puml).
 
-**Produção** (segundo os rastros, não versionada no repositório): AWS desde 2021-06 ([ADR-011](adrs/ADR-011-migracao-da-hospedagem-da-vps-para-a-aws.md)), com duas instâncias da aplicação atrás de um balanceador, contêiner de worker, RDS PostgreSQL, ElastiCache Redis, bucket S3 privado e Sentry (`docs/postmortems/2022-04-12-deploy-travado.md`). Não há IaC, pipeline de deploy nem manifesto de produção no repositório; segundo o postmortem de 2022, o deploy é feito por pipeline que atualiza o código nas instâncias, roda as migrations (na época `tenants:migrate`; depois da [ADR-015](adrs/ADR-015-schema-unico-com-tenant-id-e-escopo-global.md), o `migrate` padrão) e reinicia o worker.
+**Produção** (segundo os rastros, não versionada no repositório): AWS desde 2021-06 ([ADR-011](adrs/ADR-011-migracao-da-hospedagem-da-vps-para-a-aws.md)), com duas instâncias da aplicação atrás de um balanceador, contêiner de worker, RDS PostgreSQL, ElastiCache Redis e Sentry (`docs/postmortems/2022-04-12-deploy-travado.md`), além do bucket S3 privado (`contexto/slack/arquitetura.md`, 2021-08-10). Não há IaC, pipeline de deploy nem manifesto de produção no repositório; segundo o postmortem de 2022, o deploy é feito por pipeline que atualiza o código nas instâncias, roda as migrations (na época `tenants:migrate`; depois da [ADR-015](adrs/ADR-015-schema-unico-com-tenant-id-e-escopo-global.md), o `migrate` padrão) e reinicia o worker.
 
 ## 3. Componentes
 
@@ -37,7 +37,7 @@ Ver [C3](c4/horalis-c3.puml).
 
 | Componente | Onde | Responsabilidade |
 |------------|------|------------------|
-| Rotas do painel | `routes/web.php` | Login por sessão, agenda, agendamentos (criar, mudar status), anexos, pacientes (lista, busca por CPF, ficha), profissionais, lista de espera, `/health`. |
+| Rotas do painel | `routes/web.php` | Login por sessão, agenda, agendamentos (criar, mudar status), anexos, pacientes (lista, cadastro, busca por CPF, ficha), profissionais, lista de espera, `/health`. |
 | Rotas da API v1 | `routes/api.php` | `POST /api/v1/auth/token`, `GET /horarios`, `GET/POST /agendamentos`, `DELETE /agendamentos/{id}` ([ADR-009](adrs/ADR-009-api-rest-versionada-na-url-dentro-do-monolito.md)). |
 | Tenancy | `app/Tenancy/`, `app/Http/Middleware/IdentificarTenant.php` | `IdentificarTenant` define a clínica do usuário autenticado no `TenantContext`; `BelongsToTenant`/`TenantScope` filtram e preenchem `tenant_id` ([ADR-015](adrs/ADR-015-schema-unico-com-tenant-id-e-escopo-global.md)). |
 | Autenticação | `config/auth.php`, `config/sanctum.php`, `app/Http/Controllers/Api/V1/AuthController.php` | Equipe: guard `web` com sessão no Redis. Paciente: token Sanctum por dispositivo ([ADR-010](adrs/ADR-010-autenticacao-da-api-com-laravel-sanctum.md)). |
@@ -100,7 +100,7 @@ Fora do Postgres: fila, sessões e cache no Redis; arquivos no S3.
 - **Autenticação**: sessão para a equipe; tokens Sanctum revogáveis por dispositivo para pacientes ([ADR-010](adrs/ADR-010-autenticacao-da-api-com-laravel-sanctum.md)); senhas com cast `hashed`.
 - **Anexos**: bucket privado, acesso só por URL pré-assinada de 10 min gerada após login; upload restrito por tipo e tamanho.
 - **API**: rate limit de 60 req/min; cancelar agendamento de outro paciente devolve 404 (`c982411`).
-- **Segredos** via variáveis de ambiente (`.env`); o `.env.example` traz só valores de desenvolvimento.
+- **Segredos** via variáveis de ambiente (arquivo .env fora do git); o `.env.example` traz só valores de desenvolvimento.
 
 ## 9. Observabilidade
 
@@ -121,7 +121,7 @@ Riscos que enxerguei no código e nas fontes. Não são decisões; ficam aqui pa
 5. **Tokens Sanctum sem expiração** (`config/sanctum.php`, `expiration => null`). Revogação depende de ação manual.
 6. **Redis como ponto único** de fila, sessão, cache e travas: uma falha derruba login e lembretes juntos. As travas (`withoutOverlapping`, `Cache::add`) somem num restart, com risco de lembrete duplicado (já mitigado por `lembrete_enviado_em` no job).
 7. **Envio sem idempotência no provedor.** Se o WhatsApp/SMS sair e o job falhar antes de gravar `lembrete_enviado_em`, a nova tentativa envia de novo (aconteceu em 2024-03-11 com outra configuração de timeout).
-8. **Cadeia de canais dentro do timeout do job** (30 s): uma resposta lenta do WhatsApp pode esgotar o tempo antes de tentar o SMS.
+8. **Margem curta na cadeia de canais**: cada chamada HTTP tem timeout de 10 s (`WhatsAppCloud`, `SmsTwilio`) e o job tem 30 s. WhatsApp + SMS cabem hoje; um terceiro canal na cadeia ou um aumento desses timeouts deixaria de caber, e o worker mataria o job no meio da cadeia.
 9. **Lista de espera não avisa ninguém.** `AvisarListaEspera` só grava `avisado_em` e escreve no log; o nome sugere notificação ao paciente que o código não faz.
 10. **Deploy com migration pesada** continua arriscado: código novo publicado antes da migration e índices em tabelas grandes podem travar ou quebrar o painel (lições do postmortem de 2022); as janelas de deploy são regra de processo, não de pipeline.
 11. **Documentação desatualizada.** `docs/ARQUITETURA.md` descreve a arquitetura de 2019 como atual; agentes e pessoas novas que o leiam vão partir de premissas erradas (schema por clínica, `tenants:migrate`, e-mail, disco local).

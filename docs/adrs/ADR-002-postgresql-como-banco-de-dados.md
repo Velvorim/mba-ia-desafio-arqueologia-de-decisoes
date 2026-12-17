@@ -3,7 +3,7 @@
 - **Status:** Accepted
 - **Data:** 2019-04-02
 - **Decisores:** Rafael Lima (CTO)
-- **Relações:** nenhuma.
+- **Relações:** nenhuma declarada aqui (a ADR-003 depende desta).
 
 ## Contexto
 

@@ -3,7 +3,7 @@
 - **Status:** Accepted
 - **Data:** 2021-06-07
 - **Decisores:** **Needs Input** (o registro é de Rafael Lima; não se sabe quem participou da decisão)
-- **Relações:** nenhuma.
+- **Relações:** nenhuma declarada aqui (a ADR-012 depende desta).
 
 ## Contexto
 
@@ -13,7 +13,7 @@ O único registro da migração é posterior a ela: em 2021-06-07 Rafael anuncio
 
 ## Opções consideradas
 
-- Manter a VPS.
+- Manter a VPS (situação anterior; não há registro de que tenha sido comparada).
 - AWS com Postgres gerenciado (RDS) e Redis gerenciado (ElastiCache) (escolhido).
 - **Needs Input:** as fontes não registram as alternativas avaliadas (outros provedores, outra VPS maior, outros serviços da AWS).
 
@@ -27,13 +27,12 @@ Mover a aplicação, o worker, o banco (RDS) e o Redis (ElastiCache) para a AWS 
 
 ### Positivas
 
-- Banco e Redis gerenciados; o backup deixa de ser feito à mão na VPS.
+- Banco e Redis passam a ser serviços gerenciados (RDS e ElastiCache).
 - Abriu caminho para duas instâncias atrás de balanceador (2021-08) e para o S3 ([ADR-012](ADR-012-anexos-no-s3-com-url-pre-assinada.md)).
 
 ### Negativas
 
 - A segunda instância expôs o estado preso à máquina (anexos e sessões em disco), o que exigiu [ADR-012](ADR-012-anexos-no-s3-com-url-pre-assinada.md) e [ADR-013](ADR-013-sessoes-no-redis.md).
-- A infraestrutura de produção (balanceador, instâncias, RDS, ElastiCache, bucket, role) não está descrita no repositório; não há IaC versionada aqui.
 - O limite de conexões do RDS passou a ser preocupação (ata de 2022-05-20).
 
 ## Evidências

@@ -34,7 +34,7 @@ SMS via Twilio. Para não acoplar o job ao provedor e já deixar o WhatsApp prep
 - Custo por mensagem ("uns centavos" por SMS em 2020; "caro por mensagem" em 2023).
 - Dependência de um provedor externo: em 2024-03-11 o Twilio ficou instável (timeouts) e houve jobs presos e SMS repetidos.
 - Telefone mal cadastrado passou a ser problema de entrega (`13eb367`, telefone sem DDD).
-- Com um canal único para todas as clínicas, o e-mail deixou de ser usado para lembretes; o código do `EmailCanal` ficou sem uso até ser removido em `5b4aca3` (ver candidatos descartados no [índice](README.md)).
+- Com o padrão passando a `sms`, o e-mail deixou de ser o canal dos lembretes; o `EmailCanal` ainda podia ser escolhido por `LEMBRETES_CANAL` até a cadeia de 2023 (`16d93d2`) e foi removido em `5b4aca3` (ver candidatos descartados no [índice](README.md)).
 
 ## Evidências
 

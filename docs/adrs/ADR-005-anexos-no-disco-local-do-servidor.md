@@ -17,7 +17,7 @@ A recepção precisava anexar exames e documentos aos agendamentos. Em junho de 
 
 ## Decisão
 
-Guardar os arquivos no disco local, separados por agendamento, com download passando pelo Laravel (rota GET /anexos/{id}), que confere o login antes de entregar o arquivo.
+Guardar os arquivos no disco local, separados por agendamento, com download passando pelo Laravel (rota de download do anexo), que confere o login antes de entregar o arquivo.
 
 ## Consequências
 

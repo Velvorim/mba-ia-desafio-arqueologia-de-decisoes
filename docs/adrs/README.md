@@ -12,8 +12,8 @@ Para o retrato do sistema como ele está hoje, leia o [HLD](../HLD.md) e os diag
 | [ADR-002](ADR-002-postgresql-como-banco-de-dados.md) | 2019-04-02 | PostgreSQL como banco de dados | Accepted | motivo e alternativas |
 | [ADR-003](ADR-003-isolamento-por-schema-por-clinica.md) | 2019-04-02 | Isolamento por um schema do Postgres por clínica | Superseded | — |
 | [ADR-004](ADR-004-envio-sincrono-de-lembretes-por-comando-agendado.md) | 2019-06-04 | Envio síncrono de lembretes (e-mail) por comando agendado | Superseded | alternativas |
-| [ADR-005](ADR-005-anexos-no-disco-local-do-servidor.md) | 2019-06-07 | Anexos no disco local do servidor | Superseded | motivo e alternativas |
-| [ADR-006](ADR-006-sentry-para-rastreamento-de-erros.md) | 2019-09-10 | Sentry para rastreamento de erros | Accepted | motivo e alternativas |
+| [ADR-005](ADR-005-anexos-no-disco-local-do-servidor.md) | 2019-06-07 | Anexos no disco local do servidor | Superseded | motivo, alternativas e decisores |
+| [ADR-006](ADR-006-sentry-para-rastreamento-de-erros.md) | 2019-09-10 | Sentry para rastreamento de erros | Accepted | motivo, alternativas e decisores |
 | [ADR-007](ADR-007-fila-redis-com-worker-dedicado-para-lembretes.md) | 2020-02-12 | Fila no Redis com worker dedicado para lembretes | Accepted | — |
 | [ADR-008](ADR-008-lembretes-por-sms-via-twilio-com-interface-de-canal.md) | 2020-03-10 | Lembretes por SMS via Twilio atrás da interface `CanalLembrete` | Accepted | — |
 | [ADR-009](ADR-009-api-rest-versionada-na-url-dentro-do-monolito.md) | 2021-02-17 | API REST versionada na URL (/api/v1) dentro do monólito | Accepted | motivo de ficar no monólito; abandono do GraphQL planejado |
@@ -23,7 +23,7 @@ Para o retrato do sistema como ele está hoje, leia o [HLD](../HLD.md) e os diag
 | [ADR-013](ADR-013-sessoes-no-redis.md) | 2021-08-10 | Sessões do painel no Redis | Accepted | outras alternativas |
 | [ADR-014](ADR-014-criptografia-de-cpf-e-notas-clinicas-por-campo.md) | 2022-05-04 | Criptografia por campo de CPF e notas clínicas, com `cpf_hash` | Accepted | — |
 | [ADR-015](ADR-015-schema-unico-com-tenant-id-e-escopo-global.md) | 2022-05-20 | Schema único com `tenant_id` e escopo global (registra divergência de motivo) | Accepted | — |
-| [ADR-016](ADR-016-whatsapp-cloud-api-como-canal-principal-com-fallback-sms.md) | 2023-09-12 | WhatsApp pela Cloud API como canal principal, com fallback para SMS | Accepted | — |
+| [ADR-016](ADR-016-whatsapp-cloud-api-como-canal-principal-com-fallback-sms.md) | 2023-09-12 | WhatsApp pela Cloud API como canal principal, com fallback para SMS | Accepted | demais decisores |
 
 Em resumo: a fundação de 2019 (ADR-001 a 006), a escala dos lembretes em 2020 (007 e 008), o app do paciente e a ida para a AWS em 2021 (009 a 013), a mudança de multi-tenancy em 2022 (014 e 015) e o WhatsApp em 2023 (016). De 2024 a novembro de 2025 o histórico só tem manutenção, correções e refatorações internas; nenhuma delas passou nos 3 Es (ver a lista abaixo).
 
@@ -70,6 +70,11 @@ flowchart LR
 ```
 
 Leitura das setas: `supersedes` substitui a decisão de destino; `amends` altera parte dela; `depends on` só funciona com ela; `relates to` (tracejada) é relação técnica sem dependência. O par inverso (`superseded by`, `amended by`) está nos metadados da ADR de destino.
+
+## Notas de julgamento
+
+- **ADR-008** registra junto a escolha do SMS via Twilio e a interface `CanalLembrete` porque, na fonte, são uma única resposta do Rafael ao mesmo problema ("o job não chama o Twilio direto") e entraram juntas (`850b301`, `8aad430`); separar daria uma ADR de padrão de código sem decisão própria.
+- **ADR-013** é uma troca de configuração no código (`SESSION_DRIVER=redis`), mas passa nos 3 Es: é estrutural (tira estado da instância e permite escalar horizontalmente), evidente (resolveu um incidente com usuários deslogados) e estável (vigente desde 2021).
 
 ## Candidatos avaliados que não viraram ADR
 
