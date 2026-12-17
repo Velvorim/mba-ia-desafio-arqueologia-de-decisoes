@@ -145,11 +145,12 @@ Perguntas para quem viveu as decisões (Rafael Lima, Juliana Prado) ou para a Ca
 
 - Por que PostgreSQL, e houve comparação com MySQL? ([ADR-002](docs/adrs/ADR-002-postgresql-como-banco-de-dados.md))
 - Houve alternativa à execução síncrona dos lembretes em 2019? ([ADR-004](docs/adrs/ADR-004-envio-sincrono-de-lembretes-por-comando-agendado.md))
-- Por que anexos no disco local em 2019? ([ADR-005](docs/adrs/ADR-005-anexos-no-disco-local-do-servidor.md))
+- Por que anexos no disco local em 2019, e houve outra opção considerada? ([ADR-005](docs/adrs/ADR-005-anexos-no-disco-local-do-servidor.md))
 - O que motivou o Sentry? ([ADR-006](docs/adrs/ADR-006-sentry-para-rastreamento-de-erros.md))
 - Por que a API ficou no monólito, e por que o GraphQL planejado em 2019 foi abandonado? ([ADR-009](docs/adrs/ADR-009-api-rest-versionada-na-url-dentro-do-monolito.md))
 - Por que sair da VPS para a AWS em 2021, e quem decidiu? ([ADR-011](docs/adrs/ADR-011-migracao-da-hospedagem-da-vps-para-a-aws.md))
 - Outras opções avaliadas para anexos e sessão em 2021? ([ADR-012](docs/adrs/ADR-012-anexos-no-s3-com-url-pre-assinada.md), [ADR-013](docs/adrs/ADR-013-sessoes-no-redis.md))
+- Quem mais participou das decisões de anexos em disco, Sentry e WhatsApp, além de quem aparece nas fontes? ([ADR-005](docs/adrs/ADR-005-anexos-no-disco-local-do-servidor.md), [ADR-006](docs/adrs/ADR-006-sentry-para-rastreamento-de-erros.md), [ADR-016](docs/adrs/ADR-016-whatsapp-cloud-api-como-canal-principal-com-fallback-sms.md))
 
 ## Como conferir
 
