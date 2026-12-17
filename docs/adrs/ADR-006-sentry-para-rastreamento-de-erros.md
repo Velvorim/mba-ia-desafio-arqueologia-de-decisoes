@@ -30,7 +30,6 @@ Reportar exceções ao Sentry: `app/Exceptions/Handler.php` passou a enviar as e
 ### Negativas
 
 - Até o postmortem de 2022 não havia alerta por volume de erro; a ação "Alerta no Sentry quando um mesmo erro passar de 500 eventos em 5 minutos" foi criada lá.
-- Dependência de um serviço externo para a principal visibilidade de erros; o repositório não mostra métricas nem tracing próprios além disso.
 
 ## Evidências
 

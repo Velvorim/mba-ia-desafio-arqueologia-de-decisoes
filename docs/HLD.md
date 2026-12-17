@@ -29,7 +29,7 @@ Aplicação e worker ──> Sentry
 
 **Containers** (todos no `docker-compose.yml` de desenvolvimento): `nginx`, `app`, `worker`, `scheduler`, `postgres`, `redis`, `s3` (S3Mock em dev). Ver [C2](c4/horalis-c2.puml).
 
-**Produção** (segundo os rastros, não versionada no repositório): AWS desde 2021-06 ([ADR-011](adrs/ADR-011-migracao-da-hospedagem-da-vps-para-a-aws.md)), com duas instâncias da aplicação atrás de um balanceador, contêiner de worker, RDS PostgreSQL, ElastiCache Redis, bucket S3 privado e Sentry (`docs/postmortems/2022-04-12-deploy-travado.md`). Não há IaC, pipeline de deploy nem manifesto de produção no repositório; o deploy é descrito como "pipeline: atualiza o código, roda migrations e reinicia o worker".
+**Produção** (segundo os rastros, não versionada no repositório): AWS desde 2021-06 ([ADR-011](adrs/ADR-011-migracao-da-hospedagem-da-vps-para-a-aws.md)), com duas instâncias da aplicação atrás de um balanceador, contêiner de worker, RDS PostgreSQL, ElastiCache Redis, bucket S3 privado e Sentry (`docs/postmortems/2022-04-12-deploy-travado.md`). Não há IaC, pipeline de deploy nem manifesto de produção no repositório; segundo o postmortem de 2022, o deploy é feito por pipeline que atualiza o código nas instâncias, roda as migrations (na época `tenants:migrate`; depois da [ADR-015](adrs/ADR-015-schema-unico-com-tenant-id-e-escopo-global.md), o `migrate` padrão) e reinicia o worker.
 
 ## 3. Componentes
 
@@ -114,7 +114,7 @@ Fora do Postgres: fila, sessões e cache no Redis; arquivos no S3.
 
 Riscos que enxerguei no código e nas fontes. Não são decisões; ficam aqui para quem for decidir.
 
-1. **Escopo de tenant "fail-open".** `TenantScope` só filtra quando há tenant no `TenantContext`. Em comandos, jobs e listeners não há contexto, então qualquer consulta Eloquent ali não é filtrada. O enfileirador filtra `tenant_id` à mão e o job busca por id, mas um código novo no worker pode ler dados de todas as clínicas sem perceber.
+1. **Escopo de tenant "fail-open".** `TenantScope` só filtra quando há tenant no `TenantContext`. Em comandos e jobs não há contexto, então qualquer consulta Eloquent ali não é filtrada. O enfileirador filtra `tenant_id` à mão e o job busca por id, mas um código novo no worker pode ler dados de todas as clínicas sem perceber.
 2. **Divergência entre ata e código no worker.** A ata de 2022-05-20 previa que "os jobs carregam o `tenant_id` no payload"; o `EnviarLembreteAgendamento` carrega só `agendamentoId` e não ativa a clínica. Funciona hoje pelo motivo do item 1, mas não é o que foi combinado.
 3. **`TenantContext` é singleton** num processo de longa duração (worker). Se algum job passar a chamar `definir()` sem `limpar()`, o tenant vaza para os jobs seguintes; é o mesmo risco que fez a ata descartar RLS com pool de conexões.
 4. **Papéis não aplicados.** `users.papel` (admin, recepção, profissional) existe e aparece no layout, mas nenhuma rota, middleware ou policy confere o papel: qualquer usuário da clínica acessa tudo do painel, inclusive notas clínicas.

@@ -2,8 +2,8 @@
 
 - **Status:** Accepted
 - **Data:** 2022-05-04
-- **Decisores:** Rafael Lima, Helena Duarte, com orientação de Paula Mendes (DPO)
-- **Relações:** nenhuma declarada aqui. [ADR-015](ADR-015-schema-unico-com-tenant-id-e-escopo-global.md) depende desta decisão.
+- **Decisores:** Rafael Lima, após consulta de Rafael e Helena Duarte à DPO Paula Mendes
+- **Relações:** nenhuma.
 
 ## Contexto
 
@@ -35,8 +35,8 @@ Casts e `cpf_hash` entraram em produção em 2022-05-17, segundo a ata de 2022-0
 
 ### Negativas
 
-- `cpf` e `notas_clinicas` não podem ser filtrados nem ordenados pelo banco; a busca por CPF só funciona por igualdade exata do hash.
-- Duas chaves a proteger e rotacionar (`APP_KEY` e `CPF_HASH_KEY`); perder a `APP_KEY` torna esses campos ilegíveis.
+- O CPF cifrado "não pode ser pesquisado diretamente" (DPO); a busca passa a depender do `cpf_hash`, por igualdade exata.
+- Duas chaves a guardar fora do banco: a de criptografia e a do hash do CPF ("A chave desse cálculo deve ficar separada do banco, como a chave de criptografia", DPO).
 - A recomendação de atualizar o RIPD e de restringir o acesso direto ao banco não tem evidência de conclusão nas fontes.
 
 ## Evidências

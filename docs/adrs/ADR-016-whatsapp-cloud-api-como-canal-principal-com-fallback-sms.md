@@ -2,7 +2,7 @@
 
 - **Status:** Accepted
 - **Data:** 2023-09-12
-- **Decisores:** Rafael Lima, Marcos Teixeira, Juliana Prado, Beatriz Nogueira, Helena Duarte
+- **Decisores:** Rafael Lima (anúncio), Juliana Prado (avaliação dos BSPs), Marcos Teixeira (implementação); **Needs Input** sobre quem mais participou da decisão
 - **Relações:**
   - amends [ADR-008](ADR-008-lembretes-por-sms-via-twilio-com-interface-de-canal.md)
 
@@ -34,7 +34,6 @@ Isto altera a [ADR-008](ADR-008-lembretes-por-sms-via-twilio-com-interface-de-ca
 
 - Dois provedores externos no caminho do lembrete (Meta e Twilio), com credenciais e falhas distintas.
 - Depende de template aprovado na Meta e do aceite (`aceita_whatsapp`) do paciente; o aceite no app ficou para uma versão seguinte.
-- A cadeia tenta os canais em sequência dentro do mesmo job; uma falha lenta no WhatsApp consome parte do `timeout` do job antes de tentar o SMS.
 
 ## Evidências
 

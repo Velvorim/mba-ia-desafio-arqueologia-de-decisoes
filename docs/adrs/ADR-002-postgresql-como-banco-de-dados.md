@@ -3,7 +3,7 @@
 - **Status:** Accepted
 - **Data:** 2019-04-02
 - **Decisores:** Rafael Lima (CTO)
-- **Relações:** nenhuma declarada aqui. [ADR-003](ADR-003-isolamento-por-schema-por-clinica.md) depende desta decisão.
+- **Relações:** nenhuma.
 
 ## Contexto
 
@@ -30,7 +30,6 @@ Usar PostgreSQL como banco único da aplicação.
 
 ### Negativas
 
-- O `now()` do Postgres em UTC contra horários gravados no fuso de Brasília causou o incidente de lembretes adiantados em 2022-11-08 (consequência de uso, não da escolha em si).
 - Por ser o único banco, concentra carga de painel, API, worker e agendador; o limite de conexões do RDS já era preocupação em 2022 (ata de 2022-05-20).
 
 ## Evidências

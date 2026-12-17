@@ -31,7 +31,7 @@ A opção 2 foi descartada porque ninguém do time tinha experiência real com a
 
 - Um único projeto para construir, revisar e publicar, compatível com o prazo do MVP.
 - Sem build de JavaScript: cada tela é uma view Blade e o visual vem de CSS simples (`public/css/painel.css`).
-- Quando o app do paciente chegou (2021), a API pôde nascer dentro do mesmo código, reaproveitando models e regras ([ADR-009](ADR-009-api-rest-versionada-na-url-dentro-do-monolito.md)).
+- Quando o app do paciente chegou (2021), a API nasceu dentro do mesmo código ([ADR-009](ADR-009-api-rest-versionada-na-url-dentro-do-monolito.md)).
 
 ### Negativas
 

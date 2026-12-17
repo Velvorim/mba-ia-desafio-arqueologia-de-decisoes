@@ -11,12 +11,12 @@ Para o retrato do sistema como ele está hoje, leia o [HLD](../HLD.md) e os diag
 | [ADR-001](ADR-001-monolito-laravel-com-blade.md) | 2019-04-02 | Monólito em PHP/Laravel com telas em Blade | Accepted | — |
 | [ADR-002](ADR-002-postgresql-como-banco-de-dados.md) | 2019-04-02 | PostgreSQL como banco de dados | Accepted | motivo e alternativas |
 | [ADR-003](ADR-003-isolamento-por-schema-por-clinica.md) | 2019-04-02 | Isolamento por um schema do Postgres por clínica | Superseded | — |
-| [ADR-004](ADR-004-lembretes-por-email-enviados-de-forma-sincrona.md) | 2019-06-04 | Lembretes por e-mail enviados de forma síncrona por comando agendado | Superseded | alternativas |
+| [ADR-004](ADR-004-envio-sincrono-de-lembretes-por-comando-agendado.md) | 2019-06-04 | Envio síncrono de lembretes (e-mail) por comando agendado | Superseded | alternativas |
 | [ADR-005](ADR-005-anexos-no-disco-local-do-servidor.md) | 2019-06-07 | Anexos no disco local do servidor | Superseded | motivo e alternativas |
 | [ADR-006](ADR-006-sentry-para-rastreamento-de-erros.md) | 2019-09-10 | Sentry para rastreamento de erros | Accepted | motivo e alternativas |
 | [ADR-007](ADR-007-fila-redis-com-worker-dedicado-para-lembretes.md) | 2020-02-12 | Fila no Redis com worker dedicado para lembretes | Accepted | — |
 | [ADR-008](ADR-008-lembretes-por-sms-via-twilio-com-interface-de-canal.md) | 2020-03-10 | Lembretes por SMS via Twilio atrás da interface `CanalLembrete` | Accepted | — |
-| [ADR-009](ADR-009-api-rest-versionada-na-url-dentro-do-monolito.md) | 2021-02-17 | API REST versionada na URL (`/api/v1`) dentro do monólito | Accepted | abandono do GraphQL planejado |
+| [ADR-009](ADR-009-api-rest-versionada-na-url-dentro-do-monolito.md) | 2021-02-17 | API REST versionada na URL (/api/v1) dentro do monólito | Accepted | motivo de ficar no monólito; abandono do GraphQL planejado |
 | [ADR-010](ADR-010-autenticacao-da-api-com-laravel-sanctum.md) | 2021-02-17 | Autenticação da API com Laravel Sanctum | Accepted | — |
 | [ADR-011](ADR-011-migracao-da-hospedagem-da-vps-para-a-aws.md) | 2021-06-07 | Migração da VPS para a AWS (RDS, ElastiCache) | Accepted | motivo, alternativas e decisores |
 | [ADR-012](ADR-012-anexos-no-s3-com-url-pre-assinada.md) | 2021-08-10 | Anexos no S3 com URL pré-assinada | Accepted | outras alternativas |
@@ -36,7 +36,7 @@ flowchart LR
     ADR001["ADR-001<br/>Monólito Laravel + Blade"]
     ADR002["ADR-002<br/>PostgreSQL"]
     ADR003["ADR-003<br/>Schema por clínica"]
-    ADR004["ADR-004<br/>Lembrete por e-mail síncrono"]
+    ADR004["ADR-004<br/>Envio síncrono de lembretes"]
     ADR005["ADR-005<br/>Anexos no disco local"]
     ADR006["ADR-006<br/>Sentry"]
     ADR007["ADR-007<br/>Fila Redis + worker"]

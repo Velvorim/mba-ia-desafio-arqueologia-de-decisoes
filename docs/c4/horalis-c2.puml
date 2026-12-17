@@ -21,7 +21,7 @@ System_Boundary(horalis, "Horalis") {
 }
 
 Rel(equipe, nginx, "Usa o painel", "HTTPS")
-Rel(paciente, app, "Usa")
+Rel(paciente, app, "Usa", "App móvel (iOS/Android)")
 Rel(app, nginx, "Chama a API /api/v1 com token Bearer", "HTTPS/JSON")
 Rel(nginx, web, "Repassa as requisições PHP", "FastCGI")
 Rel(web, db, "Lê e grava", "SQL (pdo_pgsql)")
@@ -36,6 +36,7 @@ Rel(worker, whatsapp, "Envia o template do lembrete", "HTTPS/JSON")
 Rel(worker, twilio, "Envia o SMS de fallback", "HTTPS/REST (form)")
 Rel(web, sentry, "Reporta exceções", "HTTPS")
 Rel(worker, sentry, "Reporta exceções", "HTTPS")
+Rel(scheduler, sentry, "Reporta exceções", "HTTPS")
 
 SHOW_LEGEND()
 @enduml

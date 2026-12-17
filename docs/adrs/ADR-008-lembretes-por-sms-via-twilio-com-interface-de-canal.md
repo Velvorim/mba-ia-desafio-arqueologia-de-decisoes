@@ -5,7 +5,7 @@
 - **Decisores:** Rafael Lima, Helena Duarte, Marcos Teixeira, Juliana Prado
 - **Relações:**
   - amended by [ADR-016](ADR-016-whatsapp-cloud-api-como-canal-principal-com-fallback-sms.md)
-  - relates to [ADR-004](ADR-004-lembretes-por-email-enviados-de-forma-sincrona.md)
+  - relates to [ADR-004](ADR-004-envio-sincrono-de-lembretes-por-comando-agendado.md)
   - relates to [ADR-007](ADR-007-fila-redis-com-worker-dedicado-para-lembretes.md)
 
 ## Contexto
@@ -20,13 +20,13 @@ Em março de 2020 seis clínicas relataram que "paciente não lê e-mail"; a Odo
 
 ## Decisão
 
-SMS via Twilio. Para não acoplar o job ao provedor e já deixar o WhatsApp preparado (pedido da Helena), o job não chama o Twilio direto: foi criada a interface `CanalLembrete` com `enviar($paciente, $mensagem)`, e o e-mail virou só uma implementação dela; o SMS é outra. A escolha do canal ficou "simples: um canal pra todo mundo, configurado no .env" (`LEMBRETES_CANAL`, com padrão `sms` desde `ecca671`). O SMS foi para produção nas três parceiras em 2020-03-16 e para as demais na semana seguinte.
+SMS via Twilio. Para não acoplar o job ao provedor e já deixar o WhatsApp preparado (pedido da Helena), o job não chama o Twilio direto: foi criada a interface `CanalLembrete` com `enviar($paciente, $mensagem)`, e o e-mail virou só uma implementação dela; o SMS é outra. A escolha do canal ficou "simples: um canal pra todo mundo, configurado no .env" (`LEMBRETES_CANAL`, com padrão `sms` desde `ecca671`). O SMS foi para produção nas três parceiras em 2020-03-16, com as demais previstas para a semana seguinte "se não aparecer problema".
 
 ## Consequências
 
 ### Positivas
 
-- A interface permitiu acrescentar o WhatsApp em 2023 "quase sem mexer no job" ("a interface de 2020 se pagou") ([ADR-016](ADR-016-whatsapp-cloud-api-como-canal-principal-com-fallback-sms.md)).
+- A interface permitiu acrescentar o WhatsApp em 2023: "quase não mexemos no job" e "a interface de 2020 se pagou" ([ADR-016](ADR-016-whatsapp-cloud-api-como-canal-principal-com-fallback-sms.md)).
 - Um canal `log` para desenvolvimento foi plugado na mesma interface (`8e6ba6a`).
 
 ### Negativas

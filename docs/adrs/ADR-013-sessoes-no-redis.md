@@ -30,7 +30,7 @@ Com a segunda instância no balanceador (2021-08-09), usuários do painel passar
 
 ### Negativas
 
-- O Redis passa a concentrar fila, sessão e cache (inclusive o lock de lembrete enfileirado): indisponibilidade do Redis derruba login e lembretes ao mesmo tempo.
+- Fila, sessão e cache passam a depender do mesmo Redis (o postmortem de 2022 descreve "Redis gerenciado (ElastiCache) para fila e sessões").
 
 ## Evidências
 

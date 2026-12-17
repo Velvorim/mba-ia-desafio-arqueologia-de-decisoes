@@ -1,11 +1,11 @@
-# ADR-004: Lembretes por e-mail enviados de forma síncrona por um comando agendado
+# ADR-004: Envio síncrono de lembretes por um comando agendado
 
 - **Status:** Superseded
 - **Data:** 2019-06-04
 - **Decisores:** Rafael Lima, Juliana Prado
 - **Relações:**
   - superseded by [ADR-007](ADR-007-fila-redis-com-worker-dedicado-para-lembretes.md)
-  - relates to [ADR-008](ADR-008-lembretes-por-sms-via-twilio-com-interface-de-canal.md) (que trocou o e-mail por SMS como canal)
+  - relates to [ADR-008](ADR-008-lembretes-por-sms-via-twilio-com-interface-de-canal.md) (que depois trocou o canal, e-mail, por SMS)
 
 ## Contexto
 
@@ -18,7 +18,7 @@ O escopo do MVP incluía "lembrete do atendimento para o paciente por e-mail". A
 
 ## Decisão
 
-Comando `lembretes:enviar`, agendado no `app/Console/Kernel.php` a cada 10 minutos (cron do servidor chamando `schedule:run`). Ele percorre as clínicas, busca os agendamentos das próximas 24 horas sem lembrete, envia o e-mail na hora pelo SMTP configurado e grava `lembrete_enviado_em`. O motivo registrado é o volume pequeno (3 clínicas), com caráter declaradamente provisório ("por enquanto").
+Enviar os lembretes dentro da própria execução de um comando agendado. O canal era o e-mail (escopo do MVP), mas o que esta ADR registra é a forma de execução. Comando `lembretes:enviar`, agendado no `app/Console/Kernel.php` a cada 10 minutos (cron do servidor chamando `schedule:run`). Ele percorre as clínicas, busca os agendamentos das próximas 24 horas sem lembrete, envia o e-mail na hora pelo SMTP configurado e grava `lembrete_enviado_em`. O motivo registrado é o volume pequeno (3 clínicas), com caráter declaradamente provisório ("por enquanto").
 
 ## Consequências
 
@@ -30,7 +30,7 @@ Comando `lembretes:enviar`, agendado no `app/Console/Kernel.php` a cada 10 minut
 
 - Com o crescimento, a execução passou a levar 14 minutos (2020-02-10), mais que o intervalo de 10 minutos; execuções sobrepostas pegavam os mesmos agendamentos e pacientes recebiam o lembrete duas ou três vezes.
 - Uma conexão SMTP por e-mail e o SMTP lento da VPS à tarde deixavam o tempo imprevisível.
-- Substituída pela fila com worker dedicado ([ADR-007](ADR-007-fila-redis-com-worker-dedicado-para-lembretes.md)); o e-mail como canal foi depois trocado por SMS ([ADR-008](ADR-008-lembretes-por-sms-via-twilio-com-interface-de-canal.md)).
+- Substituída pela fila com worker dedicado ([ADR-007](ADR-007-fila-redis-com-worker-dedicado-para-lembretes.md)); o lembrete continuou por e-mail, agora dentro do job, até o SMS entrar em 2020-03-16 ([ADR-008](ADR-008-lembretes-por-sms-via-twilio-com-interface-de-canal.md)).
 
 ## Evidências
 

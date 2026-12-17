@@ -17,7 +17,7 @@ A recepção precisava anexar exames e documentos aos agendamentos. Em junho de 
 
 ## Decisão
 
-Guardar os arquivos no disco local, separados por agendamento, com download passando pelo Laravel (`GET /anexos/{id}`), que confere o login antes de entregar o arquivo.
+Guardar os arquivos no disco local, separados por agendamento, com download passando pelo Laravel (rota GET /anexos/{id}), que confere o login antes de entregar o arquivo.
 
 ## Consequências
 
@@ -29,7 +29,6 @@ Guardar os arquivos no disco local, separados por agendamento, com download pass
 ### Negativas
 
 - Prendeu o estado à máquina: ao subir a segunda instância atrás do balanceador em 2021-08-09, uploads feitos numa instância davam 404 na outra ("o anexo sumiu"), e a segunda instância teve de ser retirada.
-- Ocupava o disco da VPS, cujo espaço e backup eram geridos à mão.
 - Substituída pelo S3 com URL pré-assinada ([ADR-012](ADR-012-anexos-no-s3-com-url-pre-assinada.md)); os ~41 mil arquivos foram copiados e apagados do disco local em 2021-08-19.
 
 ## Evidências

@@ -23,7 +23,9 @@ No deploy de 2022-04-12, o `tenants:migrate` levou 5h30 para passar pelos 380 sc
 
 Opção (d). Todas as tabelas de clínica ganham `tenant_id`; a trait `BelongsToTenant` aplica um escopo global (`TenantScope`) e preenche o campo na criação; o middleware `IdentificarTenant` identifica a clínica do usuário logado (ou do dono do token, na API) e guarda o tenant atual em `TenantContext`; o `tenants:migrate` deixa de existir e volta o `php artisan migrate` normal. Motivo: a migration roda uma vez só, independentemente do número de clínicas, e o deploy deixa de ter estado misto.
 
-Condição: a unificação só começaria depois da criptografia por campo em produção e dos dados existentes convertidos ([ADR-014](ADR-014-criptografia-de-cpf-e-notas-clinicas-por-campo.md)). A janela de migração foi num sábado e terminou em 2022-06-27, com contagens batendo em todas as tabelas.
+Condição: a unificação só começaria depois da criptografia por campo em produção e dos dados existentes convertidos ([ADR-014](ADR-014-criptografia-de-cpf-e-notas-clinicas-por-campo.md)). A migração foi feita numa janela de sábado (2022-06-25), relatada como concluída em 2022-06-27, com contagens batendo em todas as tabelas.
+
+A opção escolhida é, na essência, a coluna por clínica que o kickoff de 2019 havia descartado pelo risco de vazamento ([ADR-003](ADR-003-isolamento-por-schema-por-clinica.md)); a ata de 2022 trata esse risco com o escopo global, os testes de isolamento e a criptografia por campo.
 
 Esta decisão altera a [ADR-010](ADR-010-autenticacao-da-api-com-laravel-sanctum.md): a API deixa de usar o header `X-Clinica` e o `search_path`, e a clínica passa a ser a do dono do token (`9356b12`).
 
@@ -44,7 +46,6 @@ Adotei a ata porque é contemporânea da decisão, foi escrita na reunião que a
 ### Negativas
 
 - A separação física deixa de existir: uma consulta fora do escopo global (SQL cru, `DB::table`, `withoutGlobalScopes`) pode trazer dados de outra clínica. Mitigações decididas: testes de isolamento entre clínicas e revisão obrigatória desses usos.
-- O `TenantScope` só filtra quando há tenant no contexto; sem contexto (por exemplo, no worker e nos comandos), a consulta não é filtrada. Ver o [HLD](../HLD.md), seção Riscos.
 - A reescrita do enfileiramento de lembretes na unificação introduziu a comparação de horário em UTC que gerou lembretes 3 h adiantados até o hotfix de 2022-11-08 (`81c9949`).
 
 ## Evidências

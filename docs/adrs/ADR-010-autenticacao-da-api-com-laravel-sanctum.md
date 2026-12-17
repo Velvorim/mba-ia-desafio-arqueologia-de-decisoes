@@ -18,9 +18,9 @@ A API do app do paciente ([ADR-009](ADR-009-api-rest-versionada-na-url-dentro-do
 
 ## Decisão
 
-Sanctum, com um token por dispositivo (`createToken` recebe o nome do dispositivo no login `POST /api/v1/auth/token`).
+Sanctum, com um token por dispositivo (`createToken` recebe o nome do dispositivo no login, rota POST /api/v1/auth/token).
 
-Na implementação de 2021, a tabela `personal_access_tokens` ficava no schema da clínica; o app mandava o slug da clínica no login e no header `X-Clinica`, e o middleware ajustava o `search_path` antes do Sanctum. Esse ponto foi alterado pela unificação de 2022 ([ADR-015](ADR-015-schema-unico-com-tenant-id-e-escopo-global.md)): a clínica passou a ser identificada pelo dono do token (`9356b12`), e o middleware `IdentificarTenantPorCabecalho` foi removido.
+Na implementação de 2021, a tabela `personal_access_tokens` ficava no schema da clínica; o app mandava o slug da clínica no login e no header `X-Clinica`, e o middleware de schema (`DefinirSchemaTenant`) ajustava o `search_path` antes do Sanctum. Esse ponto foi alterado pela unificação de 2022 ([ADR-015](ADR-015-schema-unico-com-tenant-id-e-escopo-global.md)): na remoção dos schemas (`827b1b7`) o header passou a ser lido por um middleware próprio, `IdentificarTenantPorCabecalho`, e em seguida a clínica passou a ser identificada pelo dono do token (`9356b12`), com esse middleware removido.
 
 ## Consequências
 
@@ -31,8 +31,8 @@ Na implementação de 2021, a tabela `personal_access_tokens` ficava no schema d
 
 ### Negativas
 
-- Cada requisição autenticada consulta o banco para validar o token.
-- No HEAD, `config/sanctum.php` está com `expiration => null`: os tokens não expiram sozinhos (a coluna `expires_at` existe desde `40d1dc9`). O risco está registrado no [HLD](../HLD.md).
+- O token fica guardado no banco (é o que permite revogar, segundo Rafael), então a validação depende do banco.
+- Em 2021 a tabela de tokens ficava no schema de cada clínica, o que obrigou o app a mandar a clínica no header `X-Clinica` em toda chamada; isso teve de ser refeito na unificação de 2022 (`9356b12`).
 
 ## Evidências
 

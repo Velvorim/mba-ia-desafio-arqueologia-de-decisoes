@@ -3,7 +3,7 @@
 - **Status:** Accepted
 - **Data:** 2021-06-07
 - **Decisores:** **Needs Input** (o registro é de Rafael Lima; não se sabe quem participou da decisão)
-- **Relações:** nenhuma declarada aqui. [ADR-012](ADR-012-anexos-no-s3-com-url-pre-assinada.md) depende desta decisão.
+- **Relações:** nenhuma.
 
 ## Contexto
 

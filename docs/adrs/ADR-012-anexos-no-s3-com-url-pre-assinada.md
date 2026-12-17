@@ -20,7 +20,7 @@ Em 2021-08-09 subiu a segunda instância da aplicação atrás do balanceador. N
 
 ## Decisão
 
-"anexos vão pro S3. download por URL pré-assinada (`temporaryUrl`), expirando em poucos minutos. o arquivo nunca fica público." Bucket com bloqueio de acesso público e criptografia, e uma role da aplicação só com put/get nele. Os arquivos existentes foram copiados pelo comando `anexos:migrar-para-s3` (removido depois de executado, em `d7a7363`). No HEAD a URL vale 10 minutos (`ArmazenamentoAnexos::VALIDADE_MINUTOS`) e o caminho é `tenants/{tenant_id}/agendamentos/{id}/{uuid}.{ext}`.
+"anexos vão pro S3. download por URL pré-assinada (`temporaryUrl`), expirando em poucos minutos. o arquivo nunca fica público." Bucket com bloqueio de acesso público e criptografia, e uma role da aplicação só com put/get nele. Os arquivos existentes foram copiados pelo comando `anexos:migrar-para-s3` (removido depois de executado, em `d7a7363`). No HEAD a URL vale 10 minutos (`ArmazenamentoAnexos::VALIDADE_MINUTOS`) e o caminho no bucket segue o formato tenants/{tenant_id}/agendamentos/{id}/{uuid}.{ext}.
 
 ## Consequências
 
@@ -31,7 +31,7 @@ Em 2021-08-09 subiu a segunda instância da aplicação atrás do balanceador. N
 
 ### Negativas
 
-- Quem tem a URL pré-assinada consegue baixar o arquivo enquanto ela vale, sem login.
+- A troca exigiu copiar cerca de 41 mil arquivos e conferir as contagens antes de apagar o disco local (2021-08-18 e 2021-08-19).
 - Em desenvolvimento é preciso um S3 local no compose (MinIO no início; S3Mock da Adobe no HEAD) e um endpoint público separado para as URLs (`AWS_PUBLIC_ENDPOINT`).
 
 ## Evidências

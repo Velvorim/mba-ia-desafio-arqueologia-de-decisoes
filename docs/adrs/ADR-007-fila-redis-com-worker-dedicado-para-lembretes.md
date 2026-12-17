@@ -4,12 +4,12 @@
 - **Data:** 2020-02-12
 - **Decisores:** Rafael Lima, Marcos Teixeira, Juliana Prado
 - **Relações:**
-  - supersedes [ADR-004](ADR-004-lembretes-por-email-enviados-de-forma-sincrona.md)
+  - supersedes [ADR-004](ADR-004-envio-sincrono-de-lembretes-por-comando-agendado.md)
   - relates to [ADR-008](ADR-008-lembretes-por-sms-via-twilio-com-interface-de-canal.md)
 
 ## Contexto
 
-Em fevereiro de 2020 o comando síncrono de lembretes ([ADR-004](ADR-004-lembretes-por-email-enviados-de-forma-sincrona.md)) levava 14 minutos, mais que o intervalo de 10 minutos do agendamento; execuções sobrepostas mandavam o mesmo lembrete duas ou três vezes. O `withoutOverlapping` sozinho foi descartado como solução: "resolve a duplicação, não o tempo".
+Em fevereiro de 2020 o comando síncrono de lembretes ([ADR-004](ADR-004-envio-sincrono-de-lembretes-por-comando-agendado.md)) levava 14 minutos, mais que o intervalo de 10 minutos do agendamento; execuções sobrepostas mandavam o mesmo lembrete duas ou três vezes. O `withoutOverlapping` sozinho foi descartado como solução: "resolve a duplicação, não o tempo".
 
 ## Opções consideradas
 
